@@ -1,10 +1,9 @@
 function AddReviews() {
   return (
-    <div className="absolute left-15 top-25">
-      <button className="bg-green-400 p-2 font-normal rounded-2xl text-center cursor-pointer hover:bg-green-600">
-        Adicionar Review
-      </button>
-    </div>
+    <button className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400">
+      <i className="fa-solid fa-plus"></i>
+      Adicionar Review
+    </button>
   );
 }
 

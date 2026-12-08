@@ -1,26 +1,30 @@
-import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 function Navbar() {
   return (
-    <nav className="fixed top-0 z-50 w-full h-auto bg-gray-800 left-0">
-      <div className="flex justify-between items-center p-4">
-        <div className="text-lg font-semibold text-white hover:text-blue-700 cursor-pointer">
-          ReviewsHub
+    <nav className="fixed top-0 z-50 w-full border-b border-white/10 bg-slate-950/80 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4">
+        <Link to="/" className="flex items-center gap-2 text-lg font-bold text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500 text-slate-950">
+            <i className="fa-solid fa-star text-sm"></i>
+          </span>
+          <span>Reviews<span className="text-emerald-400">Hub</span></span>
+        </Link>
+
+        <div className="hidden w-full max-w-md items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 md:flex">
+          <i className="fa-solid fa-magnifying-glass text-sm text-slate-400"></i>
+          <input
+            placeholder="Buscar filmes, livros, jogos..."
+            className="w-full bg-transparent text-sm text-white placeholder-slate-500 outline-none"
+          />
         </div>
-        <div className="flex-row">
-          <input className="bg-white w-100 rounded-sm text-md" />
-          <button className="w-10 rounded-sm ">
-            <i className="fa-solid fa-magnifying-glass text-white hover:text-blue-700 cursor-pointer"></i>
-          </button>
-        </div>
-        <div className="w-10 h-10 flex items-center justify-center">
-          <Link to="/login">
-            <div className="flex-row text-white hover:text-blue-700 cursor-pointer">
-              <i className="fa-solid fa-user text-2xl"></i>
-            </div>
-          </Link>
-        </div>
+
+        <Link
+          to="/login"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition hover:border-emerald-400 hover:text-emerald-400"
+        >
+          <i className="fa-solid fa-user"></i>
+        </Link>
       </div>
     </nav>
   );
